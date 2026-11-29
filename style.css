@@ -1168,6 +1168,15 @@ button {
     box-shadow: var(--shadow-gold-glow);
 }
 
+.cert-internship-glow {
+    border-color: rgba(16, 185, 129, 0.35);
+}
+
+.cert-internship-glow:hover {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+}
+
 .cert-img-box {
     position: relative;
     aspect-ratio: 16 / 11;
@@ -1391,6 +1400,11 @@ button {
     box-shadow: 0 0 15px var(--accent-gold);
 }
 
+.timeline-dot.pulse-green {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 15px var(--accent-green);
+}
+
 .timeline-card {
     background: var(--bg-card);
     backdrop-filter: blur(16px);
@@ -1429,6 +1443,12 @@ button {
     background: rgba(245, 158, 11, 0.15);
     border-color: rgba(245, 158, 11, 0.35);
     color: var(--accent-gold);
+}
+
+.timeline-tag.green {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: var(--accent-green);
 }
 
 .timeline-card h3 {

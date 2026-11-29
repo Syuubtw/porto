@@ -483,6 +483,12 @@ function closeProjectModal() {
    8. Certificate Lightbox Modals
    ========================================================================== */
 const certData = {
+    'gajihub': {
+        img: 'internship-gajihub-2026.png',
+        title: 'Certificate of Completion — Backend Developer Intern · PT. Gajihub Berhati Nyaman',
+        desc: 'Diberikan kepada Faiz Rifki Syuhada atas keberhasilan menyelesaikan program magang di PT. Gajihub Berhati Nyaman (GajiHub) selama periode 02 Maret 2026 — 04 Juli 2026. Faiz menunjukkan profesionalisme, dedikasi, adaptabilitas, dan komitmen kuat dalam menjalankan tanggung jawab serta berkontribusi pada lingkungan kerja. Ditandatangani oleh Pria Bagus Adi Wijaya — Business Development, Yogyakarta, 04 Juli 2026.',
+        pdf: 'internship-gajihub-2026.pdf'
+    },
     'nasa': {
         img: 'nasa-space-apps-2026.png',
         title: 'NASA Space Apps Challenge 2026 — Galactic Problem Solver',
