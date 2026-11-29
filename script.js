@@ -317,33 +317,124 @@ function initProjectFilters() {
    7. Project Detail Modals
    ========================================================================== */
 const projectDetails = {
-    'nasa-spaceapp': {
-        badge: 'NASA Space Apps Challenge 2026',
-        title: 'Is It a Meteor Shower? — Data-Driven Astronomy App',
-        desc: 'Proyek pemenang penghargaan Galactic Problem Solver di NASA Space Apps Challenge 2026. Aplikasi web dokumenter interaktif dan simulator dampak meteorit untuk menganalisis tren peningkatan objek antariksa dekat bumi (NEO) menggunakan dataset meteorit resmi NASA.',
+    'warung-ai': {
+        badge: '#BuildHybridAI 2026 · Team TDR-3000',
+        role: 'PIC Sistem Kasir (Struk + Restock) & Keamanan Data — Syuhada',
+        title: 'Warung AI — Kasir, Stok & Keuangan Offline-First',
+        desc: 'Aplikasi PWA kasir dan manajemen stok warung offline-first dengan AI on-device (Gemini Nano) & Cloud Gemini yang dibangun untuk kompetisi #BuildHybridAI 2026. Berfungsi penuh tanpa koneksi internet menggunakan IndexedDB dan melakukan sinkronisasi ke Firestore saat online.',
         features: [
-            'Integrasi data historis meteorit dan orbit NASA',
-            'Interactive Meteor Impact Simulator & Map Viewer',
-            'Dokumenter sains interaktif dengan video footage dan narasi visual',
-            'Desain antarmuka responsif dan ramah pengguna'
+            'Modal Struk (3.1): nomor nota otomatis, rincian barang, total, kembalian, dan tombol "Transaksi Baru" yang mengosongkan keranjang.',
+            'Cetak Struk Thermal (3.2): dukungan cetak langsung via window.print() + @media print khusus printer thermal 58mm / 80mm.',
+            'Bagikan Struk WhatsApp (3.3): tombol salin teks nota terformat rapi untuk dikirim via WhatsApp.',
+            'Restock Cepat (3.4): tombol + Stok per produk, ambang menipis per produk, dan fungsi updateProductStock(id, addedQty) di js/db.js yang tercatat ke syncQueue.',
+            'Saran Pembulatan Kembalian (3.5): rekomendasi cerdas (contoh: total Rp 23.500, bayar Rp 50.000 → saran "minta Rp 3.500 agar kembalian genap Rp 30.000").',
+            'Keamanan Stored-XSS (2.1): seluruh render (produk, keranjang, hasil pencarian) menggunakan textContent / escape HTML.',
+            'Perbaikan Bug Tanggal UTC (2.2): pencatatan date dan getTodaySummary() menggunakan tanggal lokal WIB.',
+            'Checkout Aman (2.3): disable tombol selama recordSale() async, cek ulang stok di dalam transaksi tulis, serta validasi input + try/catch form.'
         ],
-        technologies: ['HTML5 Canvas', 'Modern JavaScript (ES6+)', 'NASA NeoWs API', 'CSS3 Glassmorphism'],
+        technologies: ['Offline-First PWA', 'IndexedDB (js/db.js)', 'JavaScript ES6+', 'Gemini Nano AI', 'Firebase Firestore', 'Print CSS 58/80mm'],
+        liveUrl: 'https://warung-ai-rho.vercel.app',
+        repoUrl: 'https://github.com/saaandbite/warung-ai'
+    },
+    'nasa-spaceapp': {
+        badge: 'NASA Space Apps Challenge 2026 · Winner',
+        role: 'UI Web Designer & Front-End Interface',
+        title: 'Is It a Meteor Shower? — SpaceApp',
+        desc: 'Proyek pemenang penghargaan Galactic Problem Solver di NASA Space Apps Challenge 2026. Aplikasi web dokumenter interaktif berbasis data astronomi dan simulator dampak meteorit menggunakan dataset resmi NASA.',
+        features: [
+            'Merancang tampilan UI Web bergaya dokumenter parallax (Page 1) yang imersif dan responsif.',
+            'Integrasi visualisasi Treasure Map 3D globe & simulator dampak meteorit.',
+            'Pengolahan dan penyajian data historis meteorit serta orbit objek dekat bumi (NASA NeoWs).',
+            'Di-deploy otomatis melalui Vercel dengan performa ringan dan cepat.'
+        ],
+        technologies: ['UI Web Design', 'HTML5 / CSS3', 'JavaScript ES6+', 'NASA NeoWs Data', 'Vercel'],
+        liveUrl: 'https://spaceapp-page1.vercel.app',
+        repoUrl: 'https://github.com/saaandbite/spaceapp',
         pdf: 'NASA-Space-Apps-2026.pdf',
         pdfLabel: 'Unduh Sertifikat NASA'
     },
+    'pangan-watcher': {
+        badge: 'Project Sendiri · Fullstack Python + Web',
+        role: 'Solo Developer (Backend FastAPI & Frontend)',
+        title: 'Pangan Watcher — Sistem Pemantauan Harga Pangan',
+        desc: 'Sistem pemantauan harga komoditas pangan harian lintas wilayah serta peringatan dini lonjakan harga pangan menggunakan Python FastAPI dan basis data PostgreSQL.',
+        note: 'Catatan Teknis: Untuk menjalankan sistem ini secara penuh, server backend Python FastAPI (uvicorn) harus dinyalakan secara manual di lingkungan lokal terlebih dahulu sebelum frontend dapat mengambil data API.',
+        features: [
+            'Backend REST API menggunakan Python FastAPI dengan 7 tabel relasional PostgreSQL (users, provinsi, kabkota, komoditas, harga_harian, hasil_klaster, peringatan_dini).',
+            'Layanan ingestion data Excel otomatis menggunakan Pandas (ingestion_service.py).',
+            'Endpoint unggah data dan manajemen klaster peringatan dini harga komoditas.',
+            'Arsitektur terpisah antara backend FastAPI dan antarmuka frontend.'
+        ],
+        technologies: ['Python', 'FastAPI', 'PostgreSQL', 'Pandas', 'Uvicorn', 'REST API'],
+        repoUrl: 'https://github.com/Syuubtw/pangan-watcher'
+    },
+    'fourji-graduation': {
+        badge: 'Client Web Application · Laravel Blade',
+        role: 'Fullstack Web Developer',
+        title: 'Fourji Graduation — Client Photo Proofing Web App',
+        desc: 'Aplikasi web khusus untuk layanan fotografi wisuda yang memudahkan klien memilih foto hasil sesi pemotretan secara online dengan integrasi Google Drive serta ekspor ke Adobe Lightroom.',
+        features: [
+            'Sistem Client Photo Proofing interaktif untuk seleksi dan penandaan foto favorit klien.',
+            'Integrasi langsung dengan penyimpanan cloud Google Drive.',
+            'Fitur ekspor daftar nama file terpilih yang kompatibel dengan alur kerja Adobe Lightroom.',
+            'Dibangun menggunakan Laravel Blade untuk rendering server-side yang rapi.'
+        ],
+        technologies: ['Laravel Blade', 'PHP', 'Google Drive Integration', 'Lightroom Export', 'CSS3'],
+        repoUrl: 'https://github.com/Syuubtw/fourjigraduation'
+    },
+    'coffeeshop-esb': {
+        badge: 'POS & Operational System · PHP',
+        role: 'Web Developer',
+        title: 'Coffeeshop ESB System',
+        desc: 'Sistem informasi dan manajemen operasional kedai kopi (Enterprise Service Bus / POS) berbasis PHP untuk menangani pencatatan pesanan, menu, dan alur transaksi harian.',
+        features: [
+            'Manajemen daftar menu minuman/makanan kedai kopi dan kategori produk.',
+            'Pemrosesan pesanan pelanggan dan pencatatan transaksi kasir terintegrasi.',
+            'Basis data relasional untuk riwayat penjualan dan pengelolaan stok.'
+        ],
+        technologies: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
+        repoUrl: 'https://github.com/Syuubtw/coffeeshop-esb-system'
+    },
+    'toko-komputer': {
+        badge: 'E-Commerce & Inventory · PHP',
+        role: 'Web Developer',
+        title: 'Sistem Penjualan Toko Komputer',
+        desc: 'Aplikasi web katalog dan manajemen penjualan perangkat keras komputer (PC, komponen, dan aksesoris) yang dibangun menggunakan PHP dan MySQL.',
+        features: [
+            'Katalog produk perangkat keras dengan detail spesifikasi dan harga.',
+            'Operasi CRUD lengkap untuk manajemen stok barang toko komputer.',
+            'Proses transaksi penjualan dan pencatatan data pelanggan.'
+        ],
+        technologies: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'Bootstrap'],
+        repoUrl: 'https://github.com/Syuubtw/toko-komputer'
+    },
     'kamera-rent': {
         badge: 'Fullstack Web Application',
-        title: 'Sistem Penyewaan Kamera (Metode Penelitian)',
-        desc: 'Aplikasi manajemen rental kamera berbasis framework Laravel. Memfasilitasi proses peminjaman, tracking stok unit kamera dan lensa, manajemen pelanggan, penghitungan denda keterlambatan, hingga rekap laporan transaksi.',
+        title: 'Sistem Penyewaan Kamera (Sewa-Kamera)',
+        desc: 'Aplikasi manajemen rental kamera berbasis PHP & Laravel. Memfasilitasi proses peminjaman, tracking stok unit kamera dan lensa, manajemen pelanggan, penghitungan denda keterlambatan, hingga rekap laporan transaksi.',
         features: [
             'Sistem autentikasi multi-user (Admin & Pelanggan)',
             'Operasi CRUD lengkap untuk data inventaris kamera',
             'Kalkulasi otomatis biaya rental dan durasi sewa',
             'Laporan transaksi terstruktur dan siap cetak'
         ],
-        technologies: ['Laravel Framework', 'Bootstrap 5', 'MySQL Database', 'PHP PDO', 'CSS3'],
+        technologies: ['PHP / Laravel', 'Bootstrap 5', 'MySQL Database', 'CSS3'],
+        repoUrl: 'https://github.com/Syuubtw/sewa-kamera',
         pdf: 'Metode Penelitian.pdf',
         pdfLabel: 'Unduh Laporan Proyek (PDF)'
+    },
+    'business-cloud': {
+        badge: 'Cloud Architecture & IT Alignment',
+        role: 'System & Cloud Designer',
+        title: 'Business Cloud Design',
+        desc: 'Kumpulan kajian, perancangan arsitektur cloud bisnis, penyelarasan strategi TI dengan tujuan bisnis (IT Alignment), serta pemodelan layanan komputasi awan.',
+        features: [
+            'Analisis paradigma cloud computing & pemanfaatan teknologi open-source.',
+            'Perancangan arsitektur private cloud dan IT-Business Alignment.',
+            'Evaluasi model layanan cloud (IaaS, PaaS, SaaS) untuk kebutuhan bisnis.'
+        ],
+        technologies: ['Cloud Architecture', 'Private Cloud', 'IT Alignment', 'System Design'],
+        repoUrl: 'https://github.com/Syuubtw/business-cloud-design'
     },
     'find-it': {
         badge: 'Kompetisi Nasional UI/UX',
@@ -423,22 +514,45 @@ function initProjectModals() {
     const buttons = document.querySelectorAll('.open-project-modal-btn');
 
     buttons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', () => {
             const key = btn.getAttribute('data-project');
             const data = projectDetails[key];
             if (!data) return;
+
+            const roleHtml = data.role
+                ? `<div class="project-modal-role"><i class="fas fa-user-tag"></i> Peran: <strong>${data.role}</strong></div>`
+                : '';
+
+            const noteHtml = data.note
+                ? `<div class="project-modal-note"><i class="fas fa-exclamation-triangle"></i> <span>${data.note}</span></div>`
+                : '';
+
+            const footerLinks = [];
+            if (data.liveUrl) {
+                footerLinks.push(`<a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Buka Live Demo</a>`);
+            }
+            if (data.repoUrl) {
+                footerLinks.push(`<a href="${data.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn ${data.liveUrl ? 'btn-secondary' : 'btn-primary'}"><i class="fab fa-github"></i> Lihat Repository</a>`);
+            }
+            if (data.pdf) {
+                footerLinks.push(`<a href="${data.pdf}" download class="btn btn-secondary"><i class="fas fa-file-pdf"></i> ${data.pdfLabel || 'Unduh PDF'}</a>`);
+            }
+            footerLinks.push(`<button class="btn btn-glass" onclick="closeProjectModal()">Tutup Pratinjau</button>`);
 
             content.innerHTML = `
                 <div class="project-modal-header">
                     <span class="badge">${data.badge}</span>
                     <h2>${data.title}</h2>
+                    ${roleHtml}
                     <p class="text-muted">${data.desc}</p>
                 </div>
 
+                ${noteHtml}
+
                 <div class="project-modal-section">
-                    <h4>Fitur & Kemampuan Utama:</h4>
+                    <h4>Fitur &amp; Kontribusi Utama:</h4>
                     <ul class="project-modal-features">
-                        ${data.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('')}
+                        ${data.features.map(f => `<li><i class="fas fa-check-circle"></i> <span>${f}</span></li>`).join('')}
                     </ul>
                 </div>
 
@@ -450,12 +564,7 @@ function initProjectModals() {
                 </div>
 
                 <div class="project-modal-footer">
-                    <a href="${data.pdf}" download class="btn btn-primary">
-                        <i class="fas fa-file-pdf"></i> ${data.pdfLabel}
-                    </a>
-                    <button class="btn btn-glass" onclick="closeProjectModal()">
-                        Tutup Pratinjau
-                    </button>
+                    ${footerLinks.join('')}
                 </div>
             `;
 

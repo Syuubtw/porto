@@ -40,7 +40,7 @@
     <header id="main-header">
         <nav class="nav-container">
             <a href="#hero" class="nav-brand">
-                <span class="brand-text">Faiz<span class="gradient-accent">.dev</span></span>
+                <span class="brand-text">Syuu<span class="gradient-accent">.dev</span></span>
                 <span class="brand-badge">2026</span>
             </a>
 
@@ -120,7 +120,7 @@
                         <div class="metric-label">NASA Winner Edition</div>
                     </div>
                     <div class="metric-card">
-                        <div class="metric-number" data-target="7">7+</div>
+                        <div class="metric-number" data-target="12">12+</div>
                         <div class="metric-label">Proyek & Karya</div>
                     </div>
                     <div class="metric-card">
@@ -309,35 +309,181 @@
 
                 <!-- Projects Grid -->
                 <div class="projects-grid" id="projects-grid">
-                    <!-- Project 1: NASA Space App Web -->
+                    <!-- Project 1: Warung AI (BuildHybridAI 2026) -->
                     <article class="project-card tilt-card" data-category="web">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-cash-register"></i>
+                            </div>
+                            <span class="card-badge featured">PIC Kasir & Keamanan</span>
+                        </div>
+                        <h3 class="project-name">Warung AI — Kasir & Stok Offline-First</h3>
+                        <p class="project-summary">
+                            PWA kasir warung offline-first dengan AI on-device (Gemini Nano) untuk #BuildHybridAI 2026. Berperan sebagai pembuat sistem Kasir (modal struk, cetak thermal 58/80mm, salin nota WhatsApp, restock cepat &amp; saran kembalian) serta Keamanan Data (anti Stored-XSS, tanggal lokal WIB, checkout atomik).
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>PWA Offline-First</span>
+                            <span>IndexedDB</span>
+                            <span>Gemini Nano AI</span>
+                            <span>Firestore Sync</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="warung-ai">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="https://warung-ai-rho.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Buka Live Demo Vercel">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="https://github.com/saaandbite/warung-ai" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Lihat Repository GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: NASA Space App Web -->
+                    <article class="project-card tilt-card" data-category="uiux">
                         <div class="project-card-top">
                             <div class="card-icon-box">
                                 <i class="fas fa-meteor"></i>
                             </div>
-                            <span class="card-badge featured">Flagship 2026</span>
+                            <span class="card-badge featured">UI Web · NASA Winner '26</span>
                         </div>
-                        <h3 class="project-name">Is It a Meteor Shower? — NASA Space App</h3>
+                        <h3 class="project-name">Is It a Meteor Shower? — SpaceApp</h3>
                         <p class="project-summary">
-                            Dokumenter interaktif berbasis data astronomi dan simulator dampak meteorit untuk mendeteksi tren risiko tabrakan antariksa, diintegrasikan dengan dataset NASA.
+                            Dokumenter interaktif berbasis data astronomi dan simulator dampak meteorit pemenang NASA Space Apps Challenge 2026. Berperan sebagai <strong>UI Web Designer</strong> yang merancang antarmuka parallax dokumenter dan pengalaman visual interaktifnya.
                         </p>
                         <div class="tech-stack-chips">
-                            <span>HTML5 / Canvas</span>
+                            <span>UI Web Design</span>
+                            <span>HTML5 / CSS3</span>
                             <span>JavaScript ES6+</span>
-                            <span>NASA NeoWs API</span>
-                            <span>Interactive Map</span>
+                            <span>NASA NeoWs Data</span>
                         </div>
                         <div class="card-action-bar">
                             <button class="btn-card-inspect open-project-modal-btn" data-project="nasa-spaceapp">
                                 <i class="fas fa-info-circle"></i> Detail Proyek
                             </button>
-                            <a href="NASA-Space-Apps-2026.pdf" download class="btn-card-link" title="Unduh Sertifikat Terkait">
-                                <i class="fas fa-award"></i>
+                            <a href="https://spaceapp-page1.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Buka Live Demo Vercel">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="https://github.com/saaandbite/spaceapp" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Lihat Repository GitHub">
+                                <i class="fab fa-github"></i>
                             </a>
                         </div>
                     </article>
 
-                    <!-- Project 2: KameraRent Laravel -->
+                    <!-- Project 3: Pangan Watcher -->
+                    <article class="project-card tilt-card" data-category="database">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <span class="card-badge">Project Sendiri · Manual Backend</span>
+                        </div>
+                        <h3 class="project-name">Pangan Watcher — Monitoring Harga Pangan</h3>
+                        <p class="project-summary">
+                            Sistem pemantauan harga komoditas pangan &amp; peringatan dini berbasis Python FastAPI dan PostgreSQL. <em>Catatan: Proyek mandiri — backend harus dinyalakan secara manual (uvicorn) di lokal agar sistem dapat berjalan.</em>
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>Python FastAPI</span>
+                            <span>PostgreSQL</span>
+                            <span>Pandas Ingestion</span>
+                            <span>REST API</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="pangan-watcher">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="https://github.com/Syuubtw/pangan-watcher" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Lihat Repository GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Fourji Graduation -->
+                    <article class="project-card tilt-card" data-category="web">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <span class="card-badge">Laravel Blade</span>
+                        </div>
+                        <h3 class="project-name">Fourji Graduation — Photo Proofing</h3>
+                        <p class="project-summary">
+                            Aplikasi web <em>Client Photo Proofing</em> untuk layanan fotografi wisuda yang terintegrasi langsung dengan Google Drive serta mendukung ekspor daftar foto pilihan ke Adobe Lightroom.
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>Laravel Blade</span>
+                            <span>PHP</span>
+                            <span>Google Drive API</span>
+                            <span>Lightroom Export</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="fourji-graduation">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="https://github.com/Syuubtw/fourjigraduation" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Lihat Repository GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: Coffeeshop ESB System -->
+                    <article class="project-card tilt-card" data-category="web">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-mug-hot"></i>
+                            </div>
+                            <span class="card-badge">POS &amp; ESB PHP</span>
+                        </div>
+                        <h3 class="project-name">Coffeeshop ESB System</h3>
+                        <p class="project-summary">
+                            Sistem manajemen operasional, pemesanan, dan integrasi kasir kedai kopi (*Enterprise Service Bus*) yang dibangun menggunakan PHP dan basis data relasional.
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>PHP</span>
+                            <span>MySQL</span>
+                            <span>ESB Flow</span>
+                            <span>Web UI</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="coffeeshop-esb">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="https://github.com/Syuubtw/coffeeshop-esb-system" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Lihat Repository GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 6: Toko Komputer -->
+                    <article class="project-card tilt-card" data-category="web">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                            <span class="card-badge">E-Commerce PHP</span>
+                        </div>
+                        <h3 class="project-name">Sistem Penjualan Toko Komputer</h3>
+                        <p class="project-summary">
+                            Aplikasi web katalog produk perangkat keras komputer, manajemen stok barang, dan pemrosesan transaksi penjualan berbasis PHP dan MySQL.
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>PHP</span>
+                            <span>MySQL</span>
+                            <span>HTML5 / CSS3</span>
+                            <span>CRUD System</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="toko-komputer">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="https://github.com/Syuubtw/toko-komputer" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Lihat Repository GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 7: Sewa Kamera -->
                     <article class="project-card tilt-card" data-category="web">
                         <div class="project-card-top">
                             <div class="card-icon-box">
@@ -345,12 +491,12 @@
                             </div>
                             <span class="card-badge">Fullstack CRUD</span>
                         </div>
-                        <h3 class="project-name">Sistem Penyewaan Kamera (Metode Penelitian)</h3>
+                        <h3 class="project-name">Sistem Penyewaan Kamera (Sewa-Kamera)</h3>
                         <p class="project-summary">
                             Aplikasi web lengkap untuk operasional rental kamera dengan autentikasi pengguna, manajemen inventaris kamera, kalkulasi sewa, dan pengembalian unit.
                         </p>
                         <div class="tech-stack-chips">
-                            <span>Laravel</span>
+                            <span>PHP / Laravel</span>
                             <span>Bootstrap</span>
                             <span>MySQL</span>
                             <span>CSS3</span>
@@ -359,13 +505,43 @@
                             <button class="btn-card-inspect open-project-modal-btn" data-project="kamera-rent">
                                 <i class="fas fa-info-circle"></i> Detail Proyek
                             </button>
+                            <a href="https://github.com/Syuubtw/sewa-kamera" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Lihat Repository GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
                             <a href="Metode Penelitian.pdf" download class="btn-card-link" title="Unduh Laporan PDF">
                                 <i class="fas fa-file-pdf"></i>
                             </a>
                         </div>
                     </article>
 
-                    <!-- Project 3: UGM Find It UI/UX -->
+                    <!-- Project 8: Business Cloud Design -->
+                    <article class="project-card tilt-card" data-category="uiux">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <span class="card-badge">Cloud Architecture</span>
+                        </div>
+                        <h3 class="project-name">Business Cloud Design</h3>
+                        <p class="project-summary">
+                            Eksplorasi dan perancangan arsitektur layanan cloud bisnis, penyelarasan IT (*IT Alignment*), dan model layanan komputasi awan modern.
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>Cloud Design</span>
+                            <span>IT Alignment</span>
+                            <span>System Architecture</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="business-cloud">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="https://github.com/Syuubtw/business-cloud-design" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Lihat Repository GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 9: UGM Find It UI/UX -->
                     <article class="project-card tilt-card" data-category="uiux">
                         <div class="project-card-top">
                             <div class="card-icon-box">
@@ -393,7 +569,7 @@
                         </div>
                     </article>
 
-                    <!-- Project 4: Lomba SITORIS UNTAR -->
+                    <!-- Project 10: Lomba SITORIS UNTAR -->
                     <article class="project-card tilt-card" data-category="uiux">
                         <div class="project-card-top">
                             <div class="card-icon-box">
@@ -421,7 +597,7 @@
                         </div>
                     </article>
 
-                    <!-- Project 5: Tugas Akhir Server Side -->
+                    <!-- Project 11: Tugas Akhir Server Side -->
                     <article class="project-card tilt-card" data-category="database">
                         <div class="project-card-top">
                             <div class="card-icon-box">
@@ -431,7 +607,7 @@
                         </div>
                         <h3 class="project-name">Aplikasi CRUD Makanan Server-Side</h3>
                         <p class="project-summary">
-                            Sistem pengelolaan menu makanan dan transaksi berbasis PHP native dan MySQL dengan validasi data kuat di sisi server (*server-side processing*).
+                            Sistem pengelolaan menu makanan dan transaksi berbasis PHP native dan MySQL dengan validasi data kuat di sisi server (<em>server-side processing</em>).
                         </p>
                         <div class="tech-stack-chips">
                             <span>PHP Native</span>
@@ -449,7 +625,7 @@
                         </div>
                     </article>
 
-                    <!-- Project 6: Basic Database -->
+                    <!-- Project 12: Basic Database -->
                     <article class="project-card tilt-card" data-category="database">
                         <div class="project-card-top">
                             <div class="card-icon-box">
@@ -457,7 +633,7 @@
                             </div>
                             <span class="card-badge">Multi-Model DB</span>
                         </div>
-                        <h3 class="project-name">Eksplorasi Basis Data Relasional & NoSQL</h3>
+                        <h3 class="project-name">Eksplorasi Basis Data Relasional &amp; NoSQL</h3>
                         <p class="project-summary">
                             Implementasi pemodelan data relasional, pemanfaatan NoSQL document-based dengan MongoDB, dan penggunaan caching in-memory berkecepatan tinggi dengan Redis.
                         </p>
@@ -477,7 +653,7 @@
                         </div>
                     </article>
 
-                    <!-- Project 7: SIM Data Siswa SMP -->
+                    <!-- Project 13: SIM Data Siswa SMP -->
                     <article class="project-card tilt-card" data-category="web">
                         <div class="project-card-top">
                             <div class="card-icon-box">
