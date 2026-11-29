@@ -318,10 +318,10 @@ function initProjectFilters() {
    ========================================================================== */
 const projectDetails = {
     'warung-ai': {
-        badge: '#BuildHybridAI 2026 · Team TDR-3000',
+        badge: 'Hackathon by Firebase (Google) · #BuildHybridAI 2026',
         role: 'PIC Sistem Kasir (Struk + Restock) & Keamanan Data — Syuhada',
         title: 'Warung AI — Kasir, Stok & Keuangan Offline-First',
-        desc: 'Aplikasi PWA kasir dan manajemen stok warung offline-first dengan AI on-device (Gemini Nano) & Cloud Gemini yang dibangun untuk kompetisi #BuildHybridAI 2026. Berfungsi penuh tanpa koneksi internet menggunakan IndexedDB dan melakukan sinkronisasi ke Firestore saat online.',
+        desc: 'Proyek lomba hackathon global yang diselenggarakan oleh Firebase (Google) — #BuildHybridAI 2026 (Team TDR-3000). Aplikasi PWA kasir dan manajemen stok warung offline-first dengan AI on-device (Gemini Nano) & Cloud Gemini yang berjalan penuh tanpa internet menggunakan IndexedDB dan sinkronisasi ke Firestore saat online.',
         features: [
             'Modal Struk (3.1): nomor nota otomatis, rincian barang, total, kembalian, dan tombol "Transaksi Baru" yang mengosongkan keranjang.',
             'Cetak Struk Thermal (3.2): dukungan cetak langsung via window.print() + @media print khusus printer thermal 58mm / 80mm.',
@@ -426,19 +426,6 @@ const projectDetails = {
         repoUrl: 'https://github.com/Syuubtw/sewa-kamera',
         pdf: 'Metode Penelitian.pdf',
         pdfLabel: 'Unduh Laporan Proyek (PDF)'
-    },
-    'business-cloud': {
-        badge: 'Cloud Architecture & IT Alignment',
-        role: 'System & Cloud Designer',
-        title: 'Business Cloud Design',
-        desc: 'Kumpulan kajian, perancangan arsitektur cloud bisnis, penyelarasan strategi TI dengan tujuan bisnis (IT Alignment), serta pemodelan layanan komputasi awan.',
-        features: [
-            'Analisis paradigma cloud computing & pemanfaatan teknologi open-source.',
-            'Perancangan arsitektur private cloud dan IT-Business Alignment.',
-            'Evaluasi model layanan cloud (IaaS, PaaS, SaaS) untuk kebutuhan bisnis.'
-        ],
-        technologies: ['Cloud Architecture', 'Private Cloud', 'IT Alignment', 'System Design'],
-        repoUrl: 'https://github.com/Syuubtw/business-cloud-design'
     },
     'find-it': {
         badge: 'Kompetisi Nasional UI/UX',
