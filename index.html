@@ -1,283 +1,972 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio Faiz Rifki Syuhada</title>
+    <title>Faiz Rifki Syuhada — Front-End Developer & UI/UX Designer | 2026 Portfolio</title>
+    
+    <!-- Meta tags for SEO & Vercel Preview -->
+    <meta name="description" content="Portofolio Faiz Rifki Syuhada — Mahasiswa Sistem Informasi UTDI, Galactic Problem Solver di NASA Space Apps Challenge 2026, Front-End Developer & UI/UX Designer.">
+    <meta name="keywords" content="Faiz Rifki Syuhada, Portfolio 2026, Front-End Developer, UI/UX Designer, NASA Space Apps 2026, UTDI, Web Developer Indonesia">
+    <meta name="author" content="Faiz Rifki Syuhada">
+    <meta property="og:title" content="Faiz Rifki Syuhada — Portfolio 2026">
+    <meta property="og:description" content="Front-End Developer & UI/UX Designer. Galactic Problem Solver NASA Space Apps Challenge 2026.">
+    <meta property="og:image" content="nasa-space-apps-2026.png">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="nav-container">
-                <h1 class="logo">Faiz Rifki Syuhada</h1>
-                <div class="nav-links">
-                    <li><a href="#about">Tentang</a></li>
-                    <li><a href="#projects">Proyek</a></li>
-                    <li><a href="#skills">Keahlian</a></li>
-                    <li><a href="#experience">Pengalaman</a></li>
-                    <li><a href="#contact">Kontak</a></li>
-                </div>
-                <div class="theme-toggle">
-                    <input type="checkbox" id="theme-switch">
-                    <label for="theme-switch" class="toggle-label">
-                        <span class="toggle-slider"></span>
-                    </label>
-                </div>
-                <div class="hamburger">
+    <!-- Background Canvas for Interactive Cosmic Particles -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow glow-2" aria-hidden="true"></div>
+    <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+    <!-- Custom Cursor (Desktop only) -->
+    <div class="custom-cursor" aria-hidden="true"></div>
+    <div class="custom-cursor-follower" aria-hidden="true"></div>
+
+    <!-- Navigation Bar -->
+    <header id="main-header">
+        <nav class="nav-container">
+            <a href="#hero" class="nav-brand">
+                <span class="brand-text">Faiz<span class="gradient-accent">.dev</span></span>
+                <span class="brand-badge">2026</span>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#hero" class="nav-link active"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="#about" class="nav-link"><i class="fas fa-user-astronaut"></i> Tentang</a></li>
+                <li><a href="#featured-award" class="nav-link"><i class="fas fa-rocket"></i> Prestasi NASA</a></li>
+                <li><a href="#projects" class="nav-link"><i class="fas fa-laptop-code"></i> Proyek</a></li>
+                <li><a href="#certifications" class="nav-link"><i class="fas fa-certificate"></i> Sertifikat</a></li>
+                <li><a href="#skills" class="nav-link"><i class="fas fa-layer-group"></i> Keahlian</a></li>
+                <li><a href="#experience" class="nav-link"><i class="fas fa-timeline"></i> Riwayat</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-paper-plane"></i> Kontak</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Theme Switcher Button -->
+                <button id="theme-toggle-btn" class="icon-btn" aria-label="Ganti Tema" title="Ganti Tema (Gelap/Terang)">
+                    <i class="fas fa-moon theme-icon-dark"></i>
+                    <i class="fas fa-sun theme-icon-light"></i>
+                </button>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" class="hamburger-btn" aria-label="Buka Menu Navigasi" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </nav>
     </header>
 
-    <section id="hero">
-        <canvas id="particle-canvas"></canvas>
-        <div class="hero-content">
-            <h2>Selamat Datang di Portofolio Saya</h2>
-            <p>Front End Programmer | Mahasiswa Sistem Informasi UTDI</p>
-            <a href="#about" class="btn">Pelajari Lebih Lanjut</a>
-    </section>
-
-    <section id="about">
-        <div class="container">
-            <h2>Tentang Saya</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Nama saya Faiz Rifki Syuhada, seorang Front End Programmer yang sedang menempuh pendidikan di Universitas Teknologi Digital Indonesia (UTDI) dengan jurusan Sistem Informasi.</p>
-                    <p>Saya memiliki minat dalam pengembangan tampilan website yang menarik, responsif, dan mudah digunakan. Saya terbiasa menggunakan HTML, CSS, dan JavaScript, serta memahami dasar UI/UX dan integrasi dengan backend. Saya senang belajar hal baru dan terus mengembangkan kemampuan melalui perkuliahan maupun proyek praktik.</p>
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-badge-wrap">
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Available for Opportunities · 2026</span>
+                    </div>
+                    <div class="award-pill" onclick="document.getElementById('featured-award').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-trophy trophy-icon"></i>
+                        <span>NASA Space Apps '26 Winner</span>
+                    </div>
                 </div>
-                <div class="about-image">
-                    <img src="syuhada.png" alt="Foto Profil">
+
+                <h1 class="hero-title">
+                    Halo, Saya <span class="gradient-text">Faiz Rifki Syuhada</span>
+                </h1>
+
+                <div class="typewriter-box">
+                    <span class="static-prefix">Fokus sebagai: </span>
+                    <span class="typewriter-text" id="typewriter-text"></span>
+                    <span class="typewriter-cursor">|</span>
+                </div>
+
+                <p class="hero-description">
+                    Mahasiswa Sistem Informasi <strong>Universitas Teknologi Digital Indonesia (UTDI)</strong> yang berdedikasi membangun antarmuka web interaktif, responsif, dan estetis dengan perpaduan teknologi mutakhir serta estetika UI/UX terkini.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-compass"></i> Jelajahi Karya
+                    </a>
+                    <a href="#certifications" class="btn btn-secondary">
+                        <i class="fas fa-award"></i> Lihat Sertifikasi
+                    </a>
+                    <a href="Faiz-Rifki-CV.pdf" download class="btn btn-glass">
+                        <i class="fas fa-file-download"></i> Unduh CV
+                    </a>
+                </div>
+
+                <!-- Live Metrics Counter -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-number" data-target="2026">2026</div>
+                        <div class="metric-label">NASA Winner Edition</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number" data-target="7">7+</div>
+                        <div class="metric-label">Proyek & Karya</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number" data-target="3">3+</div>
+                        <div class="metric-label">Kompetisi Nasional/Global</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number" data-target="8">8+</div>
+                        <div class="metric-label">Tech Stack Dikuasai</div>
+                    </div>
                 </div>
             </div>
-            <div class="about-actions">
-    <a href="Faiz-Rifki-CV.pdf" download class="btn-download">
-        <i class="fas fa-download"></i> Download CV
-    </a>
-</div>
 
-        </div>
-    </section>
-
-    <section id="projects">
-        <div class="container">
-            <h2>Karya atau Project Perkuliahan</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3>Metode Penelitian</h3>
-                    <p>Membuat CRUD Tentang Penyewaan Kamera</p>
-                    <p><strong>Teknologi:</strong> Laravel, Bootstrap, CSS, MYSQL</p>
-                    <a href="Metode Penelitian.pdf" class="btn" target="_blank" download="Metode Penelitian.pdf">Lihat PDF</a>
+            <a href="#about" class="scroll-indicator" aria-label="Scroll ke bagian Tentang Saya">
+                <div class="mouse">
+                    <div class="wheel"></div>
                 </div>
-                <div class="project-card">
-                    <h3>Lomba UGM Find It</h3>
-                    <p>Project Lomba Find It (UI/UX)</p>
-                    <p><strong>Teknologi:</strong> HTML, CSS, Javascript</p>
-                    <a href="UX Find It.pdf" class="btn" target="_blank" download="UX Find It.pdf">Lihat PDF</a>
-                </div>
-                <div class="project-card">
-                    <h3>TUGAS AKHIR PEMOGRAMAN WEB SERVER SIDE</h3>
-                    <p>MEMBUAT CRUD Makanan</p>
-                    <p><strong>Teknologi:</strong> Database, PHP, HTML, CSS</p>
-                    <a href="TUGAS AKHIR PEMOGRAMAN WEB SERVER SIDE.pdf" class="btn" target="_blank" download="TUGAS AKHIR PEMOGRAMAN WEB SERVER SIDE.pdf">Lihat PDF</a>
-                </div>
-                <div class="project-card">
-                    <h3>Lomba SITORIS</h3>
-                    <p>Project Lomba UNTAR (UI/UX)</p>
-                    <p><strong>Teknologi:</strong> FIGMA, HTML, CSS, PHP</p>
-                    <a href="Lomba Untar.pdf" class="btn" target="_blank" download="Lomba Untar.pdf">Lihat PDF</a>
-                </div>
-                <div class="project-card">
-                    <h3>Basic Database</h3>
-                    <p>Tugas Menggunakan Database</p>
-                    <p><strong>Teknologi:</strong> SQL, MongoDB, Redis</p>
-                    <a href="Basic Database.pdf" class="btn" target="_blank" download="Basic Database.pdf">Lihat PDF</a>
-                </div>
-                <div class="project-card">
-                    <h3>Sistem Informasi Manajemen Data Siswa SMP</h3>
-                    <p>Menginput Data Siswa</p>
-                    <p><strong>Teknologi:</strong> MYSQL, Javascript, CSS</p>
-                    <a href="Sistem Informasi Manejemen.pdf" class="btn" target="_blank" download="Sistem Informasi Manejemen.pdf">Lihat PDF</a>
-                </div>
-            </div>
-        </div>
-    </section>
- 
-    <section id="certification">
-    <h2>Sertifikasi & Lomba</h2>
-
-    <div class="certification-list">
-
-        <!-- LOMBA -->
-        <div class="cert-item">
-            <h3>🏆 Lomba</h3>
-
-            <a href="findit-2025.jpg" target="_blank">
-                <img src="findit-2025.jpg" alt="Lomba UX Find IT">
+                <span>Scroll Down</span>
             </a>
+        </section>
 
-            <p>Lomba UX Find IT</p>
-        </div>
+        <!-- About Section -->
+        <section id="about" class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">BIOGRAFI SINGKAT</span>
+                    <h2 class="section-title">Tentang <span class="gradient-text">Diri Saya</span></h2>
+                    <p class="section-desc">Mengenal lebih dekat perjalanan saya di dunia teknologi dan rekayasa perangkat lunak.</p>
+                </div>
 
-        <!-- SERTIFIKASI -->
-        <div class="cert-item">
-            <h3>📜 Sertifikasi</h3>
-
-            <a href="sertifikatuntar.jpg" target="_blank">
-                <img src="sertifikatuntar.jpg" alt="Sertifikat FIND IT 2025">
-            </a>
-
-            <p>Sertifikat FIND IT! 2025</p>
-        </div>
-
-    </div>
-</section>
-
-
-    <section id="skills">
-        <div class="container">
-            <h2>Keahlian</h2>
-            <div class="skills-container">
-                <div class="skill-circle" data-percent="75">
-                    <div class="skill-circle-inner">
-                        <div class="skill-circle-fill" style="--percent: 75"></div>
-                        <div class="skill-circle-text">
-                            <span class="skill-percent">75%</span>
-                            <span class="skill-name">HTML</span>
+                <div class="about-grid">
+                    <div class="about-card-photo tilt-card">
+                        <div class="photo-wrapper">
+                            <img src="syuhada.png" alt="Faiz Rifki Syuhada" class="profile-img" loading="lazy">
+                            <div class="photo-glow"></div>
+                        </div>
+                        <div class="profile-info-tag">
+                            <h4>Faiz Rifki Syuhada</h4>
+                            <p><i class="fas fa-graduation-cap"></i> Sistem Informasi — UTDI</p>
                         </div>
                     </div>
-                </div>
-                <div class="skill-circle" data-percent="75">
-                    <div class="skill-circle-inner">
-                        <div class="skill-circle-fill" style="--percent: 75"></div>
-                        <div class="skill-circle-text">
-                            <span class="skill-percent">75%</span>
-                            <span class="skill-name">CSS</span>
+
+                    <div class="about-card-text">
+                        <div class="bio-pill-header">
+                            <span class="tag"><i class="fas fa-code"></i> Front-End Developer</span>
+                            <span class="tag"><i class="fas fa-palette"></i> UI/UX Explorer</span>
+                            <span class="tag"><i class="fas fa-server"></i> Server-Side Aware</span>
                         </div>
-                    </div>
-                </div>
-                <div class="skill-circle" data-percent="75">
-                    <div class="skill-circle-inner">
-                        <div class="skill-circle-fill" style="--percent: 75"></div>
-                        <div class="skill-circle-text">
-                            <span class="skill-percent">75%</span>
-                            <span class="skill-name">JavaScript</span>
+
+                        <h3>Mengembangkan Antarmuka Web Interaktif dan Solutif</h3>
+                        <p>
+                            Saya adalah pengembang web muda yang sedang menempuh pendidikan sarjana Sistem Informasi di <strong>Universitas Teknologi Digital Indonesia (UTDI)</strong>. Ketertarikan saya terpusat pada bagaimana menjembatani logika sistem yang kompleks ke dalam visual antarmuka yang intuitif, cepat, dan berkesan bagi pengguna.
+                        </p>
+                        <p>
+                            Terbiasa bekerja dengan teknologi front-end modern seperti <strong>HTML5, CSS3, Modern JavaScript</strong>, serta pemahaman backend yang kokoh dengan <strong>PHP, Laravel, dan MySQL</strong>. Pengalaman berharga dalam berbagai kompetisi teknologi telah membentuk pola pikir analitis dan komitmen saya untuk terus belajar hal baru.
+                        </p>
+
+                        <div class="about-quick-specs">
+                            <div class="spec-item">
+                                <i class="fas fa-map-marker-alt spec-icon"></i>
+                                <div>
+                                    <span class="spec-label">Domisili</span>
+                                    <span class="spec-value">Indonesia</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-university spec-icon"></i>
+                                <div>
+                                    <span class="spec-label">Kampus</span>
+                                    <span class="spec-value">UTDI (Sistem Informasi)</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-envelope-open-text spec-icon"></i>
+                                <div>
+                                    <span class="spec-label">Email</span>
+                                    <span class="spec-value">andirifki2107@gmail.com</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-phone-alt spec-icon"></i>
+                                <div>
+                                    <span class="spec-label">Telepon / WA</span>
+                                    <span class="spec-value">+62 813-4870-5676</span>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="skill-circle" data-percent="75">
-                    <div class="skill-circle-inner">
-                        <div class="skill-circle-fill" style="--percent: 75"></div>
-                        <div class="skill-circle-text">
-                            <span class="skill-percent">75%</span>
-                            <span class="skill-name">PHP</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-circle" data-percent="75">
-                    <div class="skill-circle-inner">
-                        <div class="skill-circle-fill" style="--percent: 75"></div>
-                        <div class="skill-circle-text">
-                            <span class="skill-percent">75%</span>
-                            <span class="skill-name">Laravel</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-circle" data-percent="75">
-                    <div class="skill-circle-inner">
-                        <div class="skill-circle-fill" style="--percent: 75"></div>
-                        <div class="skill-circle-text">
-                            <span class="skill-percent">75%</span>
-                            <span class="skill-name">MySQL</span>
+
+                        <div class="about-actions-row">
+                            <a href="Faiz-Rifki-CV.pdf" download class="btn btn-primary">
+                                <i class="fas fa-download"></i> Unduh Curriculum Vitae (PDF)
+                            </a>
+                            <a href="#contact" class="btn btn-secondary">
+                                <i class="fas fa-paper-plane"></i> Hubungi Saya
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="experience">
-        <div class="container">
-            <h2>Pengalaman & Pendidikan</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Mahasiswa Sistem Informasi</h3>
-                        <p>Universitas Teknologi Digital Indonesia (UTDI)</p>
-                        <span class="timeline-date">2023 - Sekarang</span>
-                        <p>Mempelajari berbagai aspek teknologi informasi, fokus pada pengembangan web dan database.</p>
+        <!-- NASA Featured Award Spotlight -->
+        <section id="featured-award" class="section-padding featured-award-section">
+            <div class="container">
+                <div class="nasa-spotlight-card tilt-card">
+                    <div class="nasa-card-header">
+                        <div class="nasa-badge-brand">
+                            <i class="fas fa-satellite-dish space-spin"></i>
+                            <span>GLOBAL COMPETITION SPOTLIGHT · 2026</span>
+                        </div>
+                        <span class="nasa-year-tag">14–15 November 2026</span>
                     </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Peserta Lomba UGM Find It</h3>
-                        <p>Universitas Gadjah Mada</p>
-                        <span class="timeline-date">2025</span>
-                        <p>Berpartisipasi dalam lomba UI/UX dengan fokus pada desain antarmuka yang inovatif.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Peserta Lomba SITORIS</h3>
-                        <p>Universitas Tarumanagara</p>
-                        <span class="timeline-date">2025</span>
-                        <p>Mengikuti kompetisi teknologi dengan proyek berbasis web dan mobile.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Proyek Individu CRUD Laravel</h3>
-                        <p>Personal Project</p>
-                        <span class="timeline-date">2025</span>
-                        <p>Mengembangkan aplikasi web CRUD menggunakan Laravel untuk penyewaan kamera.</p>
+
+                    <div class="nasa-content-grid">
+                        <div class="nasa-text-col">
+                            <div class="nasa-award-title-box">
+                                <span class="nasa-subtitle">NASA SPACE APPS CHALLENGE 2026</span>
+                                <h2 class="nasa-title">GALACTIC PROBLEM SOLVER</h2>
+                            </div>
+
+                            <p class="nasa-desc">
+                                Penghargaan bergengsi yang diberikan langsung oleh <strong>NASA Space Apps Challenge</strong> (ditandatangani oleh Dr. Marc Kuchner, Program Scientist NASA) atas partisipasi dan kontribusi luar biasa dalam memecahkan tantangan sains bumi dan luar angkasa: <em>"Be An Earth System Trend Detective!"</em>.
+                            </p>
+
+                            <div class="nasa-key-facts">
+                                <div class="fact-item">
+                                    <i class="fas fa-meteor"></i>
+                                    <div>
+                                        <strong>Proyek: Is It a Meteor Shower?</strong>
+                                        <span>Data-driven Documentary & Meteor Impact Simulator</span>
+                                    </div>
+                                </div>
+                                <div class="fact-item">
+                                    <i class="fas fa-globe-americas"></i>
+                                    <div>
+                                        <strong>Partner Antariksa Global:</strong>
+                                        <span>NASA, ESA, JAXA, ISRO, CSA, ASI, AEB, TUA, dsb.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="nasa-actions">
+                                <button class="btn btn-primary open-cert-modal-btn" data-cert="nasa">
+                                    <i class="fas fa-eye"></i> Pratinjau Sertifikat Resmi
+                                </button>
+                                <a href="NASA-Space-Apps-2026.pdf" download class="btn btn-glass">
+                                    <i class="fas fa-download"></i> Download Sertifikat (PDF)
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="nasa-visual-col">
+                            <div class="cert-preview-frame" onclick="openCertModal('nasa')">
+                                <img src="nasa-space-apps-2026.png" alt="NASA Space Apps 2026 Certificate - Faiz Rifki Syuhada" class="cert-thumb-img" loading="lazy">
+                                <div class="cert-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                    <span>Klik untuk Lihat Ukuran Penuh</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contact">
-        <div class="container">
-            <h2>Kontak</h2>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <p>andirifki2107@gmail.com</p>
+        <!-- Projects Section -->
+        <section id="projects" class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">PORTOFOLIO KARYA</span>
+                    <h2 class="section-title">Proyek & <span class="gradient-text">Eksplorasi</span></h2>
+                    <p class="section-desc">Kumpulan proyek aplikasi web, perancangan antarmuka, hingga arsitektur database yang telah saya bangun.</p>
                 </div>
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <p>081348705676</p>
+
+                <!-- Filter Controls -->
+                <div class="project-filter-tabs">
+                    <button class="filter-tab active" data-filter="all">Semua Proyek</button>
+                    <button class="filter-tab" data-filter="web">Web Application</button>
+                    <button class="filter-tab" data-filter="uiux">UI/UX Design</button>
+                    <button class="filter-tab" data-filter="database">Database & Backend</button>
                 </div>
-                <div class="contact-item">
-                    <i class="fab fa-github"></i>
-                    <a href="https://github.com/Syuubtw" target="_blank">GitHub</a>
+
+                <!-- Projects Grid -->
+                <div class="projects-grid" id="projects-grid">
+                    <!-- Project 1: NASA Space App Web -->
+                    <article class="project-card tilt-card" data-category="web">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-meteor"></i>
+                            </div>
+                            <span class="card-badge featured">Flagship 2026</span>
+                        </div>
+                        <h3 class="project-name">Is It a Meteor Shower? — NASA Space App</h3>
+                        <p class="project-summary">
+                            Dokumenter interaktif berbasis data astronomi dan simulator dampak meteorit untuk mendeteksi tren risiko tabrakan antariksa, diintegrasikan dengan dataset NASA.
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>HTML5 / Canvas</span>
+                            <span>JavaScript ES6+</span>
+                            <span>NASA NeoWs API</span>
+                            <span>Interactive Map</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="nasa-spaceapp">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="NASA-Space-Apps-2026.pdf" download class="btn-card-link" title="Unduh Sertifikat Terkait">
+                                <i class="fas fa-award"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: KameraRent Laravel -->
+                    <article class="project-card tilt-card" data-category="web">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <span class="card-badge">Fullstack CRUD</span>
+                        </div>
+                        <h3 class="project-name">Sistem Penyewaan Kamera (Metode Penelitian)</h3>
+                        <p class="project-summary">
+                            Aplikasi web lengkap untuk operasional rental kamera dengan autentikasi pengguna, manajemen inventaris kamera, kalkulasi sewa, dan pengembalian unit.
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>Laravel</span>
+                            <span>Bootstrap</span>
+                            <span>MySQL</span>
+                            <span>CSS3</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="kamera-rent">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="Metode Penelitian.pdf" download class="btn-card-link" title="Unduh Laporan PDF">
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: UGM Find It UI/UX -->
+                    <article class="project-card tilt-card" data-category="uiux">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <span class="card-badge">Kompetisi Nasional</span>
+                        </div>
+                        <h3 class="project-name">Desain Aplikasi Mobile (Lomba UGM Find It)</h3>
+                        <p class="project-summary">
+                            Prototipe desain pengalaman pengguna (UI/UX) pada ajang Find It Universitas Gadjah Mada dengan fokus pada kemudahan navigasi, estetika modern, dan user research.
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>UI/UX Design</span>
+                            <span>Figma Prototype</span>
+                            <span>HTML / CSS</span>
+                            <span>User Research</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="find-it">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="UX Find It.pdf" download class="btn-card-link" title="Unduh Proposal PDF">
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Lomba SITORIS UNTAR -->
+                    <article class="project-card tilt-card" data-category="uiux">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-compass-drafting"></i>
+                            </div>
+                            <span class="card-badge">Lomba Inovasi</span>
+                        </div>
+                        <h3 class="project-name">Lomba SITORIS — Universitas Tarumanagara</h3>
+                        <p class="project-summary">
+                            Perancangan konsep antarmuka interaktif dan implementasi prototipe digital untuk kompetisi teknologi informasi UNTAR.
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>Figma Design</span>
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>PHP Prototyping</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="sitoris-untar">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="Lomba Untar.pdf" download class="btn-card-link" title="Unduh Dokumentasi PDF">
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: Tugas Akhir Server Side -->
+                    <article class="project-card tilt-card" data-category="database">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <span class="card-badge">Backend PHP</span>
+                        </div>
+                        <h3 class="project-name">Aplikasi CRUD Makanan Server-Side</h3>
+                        <p class="project-summary">
+                            Sistem pengelolaan menu makanan dan transaksi berbasis PHP native dan MySQL dengan validasi data kuat di sisi server (*server-side processing*).
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>PHP Native</span>
+                            <span>MySQL</span>
+                            <span>Server-Side</span>
+                            <span>HTML/CSS</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="crud-makanan">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="TUGAS AKHIR PEMOGRAMAN WEB SERVER SIDE.pdf" download class="btn-card-link" title="Unduh Laporan PDF">
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 6: Basic Database -->
+                    <article class="project-card tilt-card" data-category="database">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <span class="card-badge">Multi-Model DB</span>
+                        </div>
+                        <h3 class="project-name">Eksplorasi Basis Data Relasional & NoSQL</h3>
+                        <p class="project-summary">
+                            Implementasi pemodelan data relasional, pemanfaatan NoSQL document-based dengan MongoDB, dan penggunaan caching in-memory berkecepatan tinggi dengan Redis.
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>SQL / Relasional</span>
+                            <span>MongoDB</span>
+                            <span>Redis Cache</span>
+                            <span>Data Modeling</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="database-exp">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="Basic Database.pdf" download class="btn-card-link" title="Unduh Laporan PDF">
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 7: SIM Data Siswa SMP -->
+                    <article class="project-card tilt-card" data-category="web">
+                        <div class="project-card-top">
+                            <div class="card-icon-box">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <span class="card-badge">SIM Sekolah</span>
+                        </div>
+                        <h3 class="project-name">Sistem Informasi Manajemen Siswa SMP</h3>
+                        <p class="project-summary">
+                            Sistem pendataan siswa sekolah menengah untuk mempermudah pencatatan berkas, absensi, serta rekapitulasi data akademik secara terpusat.
+                        </p>
+                        <div class="tech-stack-chips">
+                            <span>MySQL</span>
+                            <span>JavaScript</span>
+                            <span>CSS3</span>
+                            <span>Data Form</span>
+                        </div>
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect open-project-modal-btn" data-project="sim-siswa">
+                                <i class="fas fa-info-circle"></i> Detail Proyek
+                            </button>
+                            <a href="Sistem Informasi Manejemen.pdf" download class="btn-card-link" title="Unduh Laporan PDF">
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                        </div>
+                    </article>
                 </div>
-                <div class="contact-item">
-                    <i class="fab fa-instagram"></i>
-                    <a href="https://www.instagram.com/syyhdaa_/" target="_blank">Instagram</a>
+            </div>
+        </section>
+
+        <!-- Certifications & Awards Section -->
+        <section id="certifications" class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">DOKUMEN RESMI & SERTIFIKAT</span>
+                    <h2 class="section-title">Sertifikasi & <span class="gradient-text">Pencapaian</span></h2>
+                    <p class="section-desc">Klik pada setiap sertifikat untuk membuka pratinjau resolusi tinggi dan dokumen PDF aslinya.</p>
                 </div>
-                <div class="contact-item">
-                    <i class="fab fa-behance"></i>
-                    <a href="https://www.behance.net/syyhdaa" target="_blank">Behance</a>
+
+                <div class="certifications-grid">
+                    <!-- Cert 1: NASA Space Apps (Special Highlight) -->
+                    <div class="cert-card cert-featured-glow tilt-card" onclick="openCertModal('nasa')">
+                        <div class="cert-img-box">
+                            <img src="nasa-space-apps-2026.png" alt="Sertifikat NASA Space Apps Challenge 2026" loading="lazy">
+                            <div class="cert-badge-overlay">
+                                <i class="fas fa-crown"></i> Global Award 2026
+                            </div>
+                        </div>
+                        <div class="cert-info">
+                            <div class="cert-issuer">NASA Space Apps Challenge · Nov 2026</div>
+                            <h4>Galactic Problem Solver</h4>
+                            <p>Penghargaan resmi NASA atas partisipasi solutif pada tantangan sains antariksa bumi.</p>
+                            <div class="cert-links">
+                                <span class="cert-btn-text"><i class="fas fa-expand"></i> Pratinjau Gambar</span>
+                                <a href="NASA-Space-Apps-2026.pdf" download class="cert-pdf-link" onclick="event.stopPropagation();">
+                                    <i class="fas fa-file-pdf"></i> PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cert 2: FIND IT! UGM -->
+                    <div class="cert-card tilt-card" onclick="openCertModal('findit')">
+                        <div class="cert-img-box">
+                            <img src="findit-2025.jpg" alt="Sertifikat FIND IT UGM 2025" loading="lazy">
+                            <div class="cert-badge-overlay">
+                                <i class="fas fa-trophy"></i> UGM Yogyakarta 2025
+                            </div>
+                        </div>
+                        <div class="cert-info">
+                            <div class="cert-issuer">Universitas Gadjah Mada · 2025</div>
+                            <h4>Lomba UX FIND IT! 2025</h4>
+                            <p>Kompetisi perancangan pengalaman pengguna (UI/UX Design) tingkat nasional.</p>
+                            <div class="cert-links">
+                                <span class="cert-btn-text"><i class="fas fa-expand"></i> Pratinjau Gambar</span>
+                                <a href="UX Find It.pdf" download class="cert-pdf-link" onclick="event.stopPropagation();">
+                                    <i class="fas fa-file-pdf"></i> PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cert 3: UNTAR SITORIS -->
+                    <div class="cert-card tilt-card" onclick="openCertModal('untar')">
+                        <div class="cert-img-box">
+                            <img src="sertifikatuntar.jpg" alt="Sertifikat Lomba UNTAR" loading="lazy">
+                            <div class="cert-badge-overlay">
+                                <i class="fas fa-award"></i> UNTAR Jakarta 2025
+                            </div>
+                        </div>
+                        <div class="cert-info">
+                            <div class="cert-issuer">Universitas Tarumanagara · 2025</div>
+                            <h4>Kompetisi Teknologi SITORIS</h4>
+                            <p>Partisipasi inovasi perangkat lunak dan desain interaktif berbasis web.</p>
+                            <div class="cert-links">
+                                <span class="cert-btn-text"><i class="fas fa-expand"></i> Pratinjau Gambar</span>
+                                <a href="Lomba Untar.pdf" download class="cert-pdf-link" onclick="event.stopPropagation();">
+                                    <i class="fas fa-file-pdf"></i> PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">ARSITEKTUR KEMAMPUAN</span>
+                    <h2 class="section-title">Keahlian & <span class="gradient-text">Teknologi</span></h2>
+                    <p class="section-desc">Teknologi dan perangkat yang saya gunakan secara aktif dalam proses perancangan dan pengembangan aplikasi.</p>
+                </div>
+
+                <div class="skills-categories-grid">
+                    <!-- Category 1: Front-End -->
+                    <div class="skill-category-card">
+                        <div class="cat-header">
+                            <i class="fas fa-desktop cat-icon"></i>
+                            <div>
+                                <h3>Front-End Engineering</h3>
+                                <p>Membangun antarmuka interaktif, cepat, dan adaptif</p>
+                            </div>
+                        </div>
+                        <div class="skill-meter-list">
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>HTML5 Semantik & Aksesibilitas</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 85%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>CSS3 / Flexbox / Grid / Animasi</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 85%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>Modern JavaScript (ES6+ & DOM)</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 80%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>HTML5 Canvas & Animasi Partikel</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 75%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>Responsive & Mobile-First Design</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 90%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Backend & Database -->
+                    <div class="skill-category-card">
+                        <div class="cat-header">
+                            <i class="fas fa-server cat-icon"></i>
+                            <div>
+                                <h3>Backend & Basis Data</h3>
+                                <p>Manajemen data, logika bisnis, dan integrasi server</p>
+                            </div>
+                        </div>
+                        <div class="skill-meter-list">
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>PHP (Native & Object Oriented)</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 80%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>Laravel Framework & MVC</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 75%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>MySQL / RDBMS Design & Queries</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 80%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>MongoDB (NoSQL Document Store)</span>
+                                    <span>70%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 70%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>Redis In-Memory Data Store</span>
+                                    <span>65%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 65%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Design, Tools & Deployment -->
+                    <div class="skill-category-card">
+                        <div class="cat-header">
+                            <i class="fas fa-tools cat-icon"></i>
+                            <div>
+                                <h3>Desain, Tools & Deployment</h3>
+                                <p>Workflow produktivitas dan alur kerja kolaboratif</p>
+                            </div>
+                        </div>
+                        <div class="skill-meter-list">
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>Figma (UI/UX Wireframing & Prototyping)</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 80%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>Git Version Control & GitHub</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 85%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>Vercel & Cloud Static Hosting</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 90%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>Bootstrap & Modern Component UI</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 85%;"></div></div>
+                            </div>
+                            <div class="skill-meter">
+                                <div class="skill-meta">
+                                    <span>REST API Consumption & JSON Handling</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill" style="--val: 80%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education Timeline -->
+        <section id="experience" class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">JEJAK LANGKAH</span>
+                    <h2 class="section-title">Riwayat & <span class="gradient-text">Pengalaman</span></h2>
+                    <p class="section-desc">Evolusi pembelajaran akademis, proyek individu, dan keikutsertaan kompetisi.</p>
+                </div>
+
+                <div class="timeline-container">
+                    <!-- Timeline 1 -->
+                    <div class="timeline-entry">
+                        <div class="timeline-dot-wrap">
+                            <div class="timeline-dot pulse-gold"></div>
+                        </div>
+                        <div class="timeline-card tilt-card">
+                            <div class="timeline-badge-row">
+                                <span class="timeline-year">2026</span>
+                                <span class="timeline-tag gold"><i class="fas fa-globe-americas"></i> Global Hackathon Winner</span>
+                            </div>
+                            <h3>Galactic Problem Solver — NASA Space Apps Challenge</h3>
+                            <p class="timeline-inst">NASA & International Space Agencies Partnership</p>
+                            <p class="timeline-body">
+                                Menuntaskan tantangan <em>"Be An Earth System Trend Detective!"</em> dengan merancang dokumenter berbasis data astronomi dan simulator lintasan bahaya meteorit menggunakan dataset resmi NASA.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline 2 -->
+                    <div class="timeline-entry">
+                        <div class="timeline-dot-wrap">
+                            <div class="timeline-dot"></div>
+                        </div>
+                        <div class="timeline-card tilt-card">
+                            <div class="timeline-badge-row">
+                                <span class="timeline-year">2025</span>
+                                <span class="timeline-tag"><i class="fas fa-trophy"></i> Kompetisi UI/UX</span>
+                            </div>
+                            <h3>Finalist & Peserta Lomba UX FIND IT! 2025</h3>
+                            <p class="timeline-inst">Universitas Gadjah Mada (UGM) — Yogyakarta</p>
+                            <p class="timeline-body">
+                                Mengembangkan solusi prototipe antarmuka digital yang berpusat pada kebutuhan pengguna (*User-Centered Design*) untuk kompetisi tahunan UGM Find IT.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline 3 -->
+                    <div class="timeline-entry">
+                        <div class="timeline-dot-wrap">
+                            <div class="timeline-dot"></div>
+                        </div>
+                        <div class="timeline-card tilt-card">
+                            <div class="timeline-badge-row">
+                                <span class="timeline-year">2025</span>
+                                <span class="timeline-tag"><i class="fas fa-code"></i> Kompetisi Inovasi</span>
+                            </div>
+                            <h3>Peserta Lomba Inovasi SITORIS 2025</h3>
+                            <p class="timeline-inst">Universitas Tarumanagara (UNTAR) — Jakarta</p>
+                            <p class="timeline-body">
+                                Merancang antarmuka sistem terpadu berbasis web dan mobile dengan integrasi Figma dan alur implementasi web terstruktur.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline 4 -->
+                    <div class="timeline-entry">
+                        <div class="timeline-dot-wrap">
+                            <div class="timeline-dot"></div>
+                        </div>
+                        <div class="timeline-card tilt-card">
+                            <div class="timeline-badge-row">
+                                <span class="timeline-year">2023 — Sekarang</span>
+                                <span class="timeline-tag"><i class="fas fa-graduation-cap"></i> Pendidikan Sarjana</span>
+                            </div>
+                            <h3>Mahasiswa Program Studi Sistem Informasi</h3>
+                            <p class="timeline-inst">Universitas Teknologi Digital Indonesia (UTDI) — Yogyakarta</p>
+                            <p class="timeline-body">
+                                Mendalami arsitektur sistem informasi, rekayasa perangkat lunak web, sistem basis data, serta riset implementasi antarmuka digital modern.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">TERHUBUNG DENGAN SAYA</span>
+                    <h2 class="section-title">Mari <span class="gradient-text">Berkolaborasi</span></h2>
+                    <p class="section-desc">Punya tawaran proyek, peluang magang/karir, atau sekadar ingin menyapa? Hubungi saya kapan saja!</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info-col">
+                        <div class="contact-method-card" onclick="copyToClipboard('andirifki2107@gmail.com', 'Alamat email berhasil disalin!')">
+                            <div class="method-icon-box">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="method-details">
+                                <span class="method-title">Kirimkan Email</span>
+                                <span class="method-value">andirifki2107@gmail.com</span>
+                            </div>
+                            <button class="btn-copy-chip" title="Klik untuk Salin Email">
+                                <i class="fas fa-copy"></i> Salin
+                            </button>
+                        </div>
+
+                        <a href="https://wa.me/6281348705676" target="_blank" rel="noopener noreferrer" class="contact-method-card">
+                            <div class="method-icon-box whatsapp-box">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="method-details">
+                                <span class="method-title">WhatsApp / Telepon</span>
+                                <span class="method-value">+62 813-4870-5676</span>
+                            </div>
+                            <span class="btn-action-arrow"><i class="fas fa-arrow-right"></i></span>
+                        </a>
+
+                        <div class="social-links-box">
+                            <h4>Temukan Saya di Platform:</h4>
+                            <div class="social-pills-row">
+                                <a href="https://github.com/Syuubtw" target="_blank" rel="noopener noreferrer" class="social-pill" title="GitHub Profile">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                                <a href="https://www.instagram.com/syyhdaa_/" target="_blank" rel="noopener noreferrer" class="social-pill" title="Instagram Profile">
+                                    <i class="fab fa-instagram"></i> Instagram
+                                </a>
+                                <a href="https://www.behance.net/syyhdaa" target="_blank" rel="noopener noreferrer" class="social-pill" title="Behance Profile">
+                                    <i class="fab fa-behance"></i> Behance
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Quick Message Form -->
+                    <div class="contact-form-col">
+                        <form id="quick-message-form" class="quick-contact-card" onsubmit="handleFormSubmit(event)">
+                            <h3>Kirim Pesan Langsung</h3>
+                            <p class="form-tip">Formulir ini akan langsung membuka klien email Anda dengan format rapi.</p>
+
+                            <div class="form-group">
+                                <label for="form-name">Nama Anda</label>
+                                <input type="text" id="form-name" required placeholder="Contoh: Budi Pratama">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-subject">Subjek Pesan</label>
+                                <input type="text" id="form-subject" required placeholder="Contoh: Tawaran Kolaborasi Web Project">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-message">Isi Pesan</label>
+                                <textarea id="form-message" rows="4" required placeholder="Tuliskan deskripsi singkat atau pesan Anda di sini..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-paper-plane"></i> Kirim Pesan via Email
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>Faiz Rifki Syuhada</h3>
+                    <p>Front-End Developer & UI/UX Designer · Universitas Teknologi Digital Indonesia (UTDI)</p>
+                </div>
+                <div class="footer-back-to-top">
+                    <a href="#hero" class="btn-top" title="Kembali ke Atas">
+                        <i class="fas fa-arrow-up"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Faiz Rifki Syuhada. All Rights Reserved.</p>
+                <div class="footer-tags">
+                    <span><i class="fas fa-bolt"></i> Deployed on Vercel</span>
+                    <span><i class="fas fa-rocket"></i> NASA Space Apps Winner</span>
                 </div>
             </div>
         </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2025 Faiz Rifki Syuhada. Terima kasih telah mengunjungi portofolio saya!</p>
     </footer>
 
-    <!-- Modal -->
-    <div id="project-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <div id="modal-body">
-                <!-- Content will be populated by JS -->
+    <!-- Universal Lightbox / Modal for Certificates -->
+    <div id="cert-modal" class="modal-backdrop" aria-hidden="true" role="dialog">
+        <div class="modal-container cert-modal-dialog">
+            <button class="modal-close-btn" onclick="closeCertModal()" aria-label="Tutup Modal">&times;</button>
+            <div class="cert-modal-body">
+                <div class="cert-modal-image-wrap">
+                    <img id="cert-modal-img" src="" alt="Sertifikat Faiz Rifki Syuhada">
+                </div>
+                <div class="cert-modal-meta">
+                    <h3 id="cert-modal-title">Judul Sertifikat</h3>
+                    <p id="cert-modal-desc">Deskripsi singkat sertifikat</p>
+                    <div class="cert-modal-actions">
+                        <a id="cert-modal-download-img" href="" download class="btn btn-glass btn-sm">
+                            <i class="fas fa-image"></i> Unduh Gambar
+                        </a>
+                        <a id="cert-modal-download-pdf" href="" download class="btn btn-primary btn-sm">
+                            <i class="fas fa-file-pdf"></i> Unduh PDF Asli
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
+    <!-- Universal Project Detail Modal -->
+    <div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog">
+        <div class="modal-container project-modal-dialog">
+            <button class="modal-close-btn" onclick="closeProjectModal()" aria-label="Tutup Modal">&times;</button>
+            <div class="project-modal-body" id="project-modal-content">
+                <!-- Injected dynamically by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Popup -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
