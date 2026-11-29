@@ -394,7 +394,7 @@ const projectDetails = {
             'Basis data relasional untuk riwayat penjualan dan pengelolaan stok.'
         ],
         technologies: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
-        liveUrl: 'https://coffeeshop-esb-system.vercel.app',
+        liveUrl: 'https://coffeeshop-app-five.vercel.app/login',
         repoUrl: 'https://github.com/Syuubtw/coffeeshop-esb-system'
     },
     'toko-komputer': {
