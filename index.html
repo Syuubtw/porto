@@ -377,11 +377,11 @@
                             <div class="card-icon-box">
                                 <i class="fas fa-chart-line"></i>
                             </div>
-                            <span class="card-badge">Project Sendiri · Manual Backend</span>
+                            <span class="card-badge">Deployed · Manual Backend</span>
                         </div>
                         <h3 class="project-name">Pangan Watcher — Monitoring Harga Pangan</h3>
                         <p class="project-summary">
-                            Sistem pemantauan harga komoditas pangan &amp; peringatan dini berbasis Python FastAPI dan PostgreSQL. <em>Catatan: Proyek mandiri — backend harus dinyalakan secara manual (uvicorn) di lokal agar sistem dapat berjalan.</em>
+                            Sistem pemantauan harga komoditas pangan &amp; peringatan dini berbasis Python FastAPI dan PostgreSQL. <em>Catatan: Proyek mandiri — antarmuka sudah di-deploy, namun backend Python FastAPI harus dinyalakan secara manual (uvicorn) di lokal agar sistem dapat berjalan.</em>
                         </p>
                         <div class="tech-stack-chips">
                             <span>Python FastAPI</span>
@@ -433,11 +433,11 @@
                             <div class="card-icon-box">
                                 <i class="fas fa-mug-hot"></i>
                             </div>
-                            <span class="card-badge">POS &amp; ESB PHP</span>
+                            <span class="card-badge">POS &amp; ESB · Live Vercel</span>
                         </div>
                         <h3 class="project-name">Coffeeshop ESB System</h3>
                         <p class="project-summary">
-                            Sistem manajemen operasional, pemesanan, dan integrasi kasir kedai kopi (*Enterprise Service Bus*) yang dibangun menggunakan PHP dan basis data relasional.
+                            Sistem manajemen operasional, pemesanan, dan integrasi kasir kedai kopi (<em>Enterprise Service Bus</em>) yang dibangun menggunakan PHP dan basis data relasional.
                         </p>
                         <div class="tech-stack-chips">
                             <span>PHP</span>
@@ -449,6 +449,9 @@
                             <button class="btn-card-inspect open-project-modal-btn" data-project="coffeeshop-esb">
                                 <i class="fas fa-info-circle"></i> Detail Proyek
                             </button>
+                            <a href="https://coffeeshop-esb-system.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Buka Live Demo Vercel">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
                             <a href="https://github.com/Syuubtw/coffeeshop-esb-system" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Lihat Repository GitHub">
                                 <i class="fab fa-github"></i>
                             </a>
@@ -461,7 +464,7 @@
                             <div class="card-icon-box">
                                 <i class="fas fa-desktop"></i>
                             </div>
-                            <span class="card-badge">E-Commerce PHP</span>
+                            <span class="card-badge">E-Commerce · Live Vercel</span>
                         </div>
                         <h3 class="project-name">Sistem Penjualan Toko Komputer</h3>
                         <p class="project-summary">
@@ -477,6 +480,9 @@
                             <button class="btn-card-inspect open-project-modal-btn" data-project="toko-komputer">
                                 <i class="fas fa-info-circle"></i> Detail Proyek
                             </button>
+                            <a href="https://toko-komputer-ohnz.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Buka Live Demo Vercel">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
                             <a href="https://github.com/Syuubtw/toko-komputer" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Lihat Repository GitHub">
                                 <i class="fab fa-github"></i>
                             </a>
@@ -489,7 +495,7 @@
                             <div class="card-icon-box">
                                 <i class="fas fa-camera"></i>
                             </div>
-                            <span class="card-badge">Fullstack CRUD</span>
+                            <span class="card-badge">Fullstack · Live Vercel</span>
                         </div>
                         <h3 class="project-name">Sistem Penyewaan Kamera (Sewa-Kamera)</h3>
                         <p class="project-summary">
@@ -505,6 +511,9 @@
                             <button class="btn-card-inspect open-project-modal-btn" data-project="kamera-rent">
                                 <i class="fas fa-info-circle"></i> Detail Proyek
                             </button>
+                            <a href="https://sewa-kamera-ruddy.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Buka Live Demo Vercel">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
                             <a href="https://github.com/Syuubtw/sewa-kamera" target="_blank" rel="noopener noreferrer" class="btn-card-link" title="Lihat Repository GitHub">
                                 <i class="fab fa-github"></i>
                             </a>
@@ -524,7 +533,7 @@
                         </div>
                         <h3 class="project-name">Business Cloud Design</h3>
                         <p class="project-summary">
-                            Eksplorasi dan perancangan arsitektur layanan cloud bisnis, penyelarasan IT (*IT Alignment*), dan model layanan komputasi awan modern.
+                            Eksplorasi dan perancangan arsitektur layanan cloud bisnis, penyelarasan TI (<em>IT Alignment</em>), dan model layanan komputasi awan modern.
                         </p>
                         <div class="tech-stack-chips">
                             <span>Cloud Design</span>
@@ -1151,7 +1160,7 @@
     <!-- Universal Lightbox / Modal for Certificates -->
     <div id="cert-modal" class="modal-backdrop" aria-hidden="true" role="dialog">
         <div class="modal-container cert-modal-dialog">
-            <button class="modal-close-btn" onclick="closeCertModal()" aria-label="Tutup Modal">&times;</button>
+            <button class="modal-close-btn" onclick="closeCertModal()" aria-label="Tutup Modal"><i class="fas fa-times"></i></button>
             <div class="cert-modal-body">
                 <div class="cert-modal-image-wrap">
                     <img id="cert-modal-img" src="" alt="Sertifikat Faiz Rifki Syuhada">
@@ -1175,7 +1184,7 @@
     <!-- Universal Project Detail Modal -->
     <div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog">
         <div class="modal-container project-modal-dialog">
-            <button class="modal-close-btn" onclick="closeProjectModal()" aria-label="Tutup Modal">&times;</button>
+            <button class="modal-close-btn" onclick="closeProjectModal()" aria-label="Tutup Modal"><i class="fas fa-times"></i></button>
             <div class="project-modal-body" id="project-modal-content">
                 <!-- Injected dynamically by script.js -->
             </div>

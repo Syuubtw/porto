@@ -354,11 +354,11 @@ const projectDetails = {
         pdfLabel: 'Unduh Sertifikat NASA'
     },
     'pangan-watcher': {
-        badge: 'Project Sendiri · Fullstack Python + Web',
+        badge: 'Project Sendiri · Deployed (Manual Backend)',
         role: 'Solo Developer (Backend FastAPI & Frontend)',
         title: 'Pangan Watcher — Sistem Pemantauan Harga Pangan',
         desc: 'Sistem pemantauan harga komoditas pangan harian lintas wilayah serta peringatan dini lonjakan harga pangan menggunakan Python FastAPI dan basis data PostgreSQL.',
-        note: 'Catatan Teknis: Untuk menjalankan sistem ini secara penuh, server backend Python FastAPI (uvicorn) harus dinyalakan secara manual di lingkungan lokal terlebih dahulu sebelum frontend dapat mengambil data API.',
+        note: 'Catatan Teknis: Proyek ini sudah di-deploy, namun untuk menjalankan sistem secara penuh, server backend Python FastAPI (uvicorn) harus dinyalakan secara manual di lingkungan lokal terlebih dahulu sebelum antarmuka dapat mengambil data API.',
         features: [
             'Backend REST API menggunakan Python FastAPI dengan 7 tabel relasional PostgreSQL (users, provinsi, kabkota, komoditas, harga_harian, hasil_klaster, peringatan_dini).',
             'Layanan ingestion data Excel otomatis menggunakan Pandas (ingestion_service.py).',
@@ -383,7 +383,7 @@ const projectDetails = {
         repoUrl: 'https://github.com/Syuubtw/fourjigraduation'
     },
     'coffeeshop-esb': {
-        badge: 'POS & Operational System · PHP',
+        badge: 'POS & Operational System · Live on Vercel',
         role: 'Web Developer',
         title: 'Coffeeshop ESB System',
         desc: 'Sistem informasi dan manajemen operasional kedai kopi (Enterprise Service Bus / POS) berbasis PHP untuk menangani pencatatan pesanan, menu, dan alur transaksi harian.',
@@ -393,10 +393,11 @@ const projectDetails = {
             'Basis data relasional untuk riwayat penjualan dan pengelolaan stok.'
         ],
         technologies: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
+        liveUrl: 'https://coffeeshop-esb-system.vercel.app',
         repoUrl: 'https://github.com/Syuubtw/coffeeshop-esb-system'
     },
     'toko-komputer': {
-        badge: 'E-Commerce & Inventory · PHP',
+        badge: 'E-Commerce & Inventory · Live on Vercel',
         role: 'Web Developer',
         title: 'Sistem Penjualan Toko Komputer',
         desc: 'Aplikasi web katalog dan manajemen penjualan perangkat keras komputer (PC, komponen, dan aksesoris) yang dibangun menggunakan PHP dan MySQL.',
@@ -406,10 +407,11 @@ const projectDetails = {
             'Proses transaksi penjualan dan pencatatan data pelanggan.'
         ],
         technologies: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'Bootstrap'],
+        liveUrl: 'https://toko-komputer-ohnz.vercel.app/',
         repoUrl: 'https://github.com/Syuubtw/toko-komputer'
     },
     'kamera-rent': {
-        badge: 'Fullstack Web Application',
+        badge: 'Fullstack Web Application · Live on Vercel',
         title: 'Sistem Penyewaan Kamera (Sewa-Kamera)',
         desc: 'Aplikasi manajemen rental kamera berbasis PHP & Laravel. Memfasilitasi proses peminjaman, tracking stok unit kamera dan lensa, manajemen pelanggan, penghitungan denda keterlambatan, hingga rekap laporan transaksi.',
         features: [
@@ -419,6 +421,7 @@ const projectDetails = {
             'Laporan transaksi terstruktur dan siap cetak'
         ],
         technologies: ['PHP / Laravel', 'Bootstrap 5', 'MySQL Database', 'CSS3'],
+        liveUrl: 'https://sewa-kamera-ruddy.vercel.app',
         repoUrl: 'https://github.com/Syuubtw/sewa-kamera',
         pdf: 'Metode Penelitian.pdf',
         pdfLabel: 'Unduh Laporan Proyek (PDF)'
