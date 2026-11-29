@@ -337,10 +337,10 @@ const projectDetails = {
         repoUrl: 'https://github.com/saaandbite/warung-ai'
     },
     'nasa-spaceapp': {
-        badge: 'NASA Space Apps Challenge 2026 · Winner',
+        badge: 'Global Hackathon by NASA · Space Apps Challenge 2026',
         role: 'UI Web Designer & Front-End Interface',
         title: 'Is It a Meteor Shower? — SpaceApp',
-        desc: 'Proyek pemenang penghargaan Galactic Problem Solver di NASA Space Apps Challenge 2026. Aplikasi web dokumenter interaktif berbasis data astronomi dan simulator dampak meteorit menggunakan dataset resmi NASA.',
+        desc: 'Proyek lomba hackathon global NASA Space Apps Challenge 2026 (peraih penghargaan Galactic Problem Solver). Aplikasi web dokumenter interaktif berbasis data astronomi dan simulator dampak meteorit menggunakan dataset resmi NASA.',
         features: [
             'Merancang tampilan UI Web bergaya dokumenter parallax (Page 1) yang imersif dan responsif.',
             'Integrasi visualisasi Treasure Map 3D globe & simulator dampak meteorit.',
