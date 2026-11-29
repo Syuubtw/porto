@@ -354,18 +354,19 @@ const projectDetails = {
         pdfLabel: 'Unduh Sertifikat NASA'
     },
     'pangan-watcher': {
-        badge: 'Project Sendiri · Deployed (Manual Backend)',
+        badge: 'Project Sendiri · Live on Vercel (Manual Backend)',
         role: 'Solo Developer (Backend FastAPI & Frontend)',
-        title: 'Pangan Watcher — Sistem Pemantauan Harga Pangan',
-        desc: 'Sistem pemantauan harga komoditas pangan harian lintas wilayah serta peringatan dini lonjakan harga pangan menggunakan Python FastAPI dan basis data PostgreSQL.',
-        note: 'Catatan Teknis: Proyek ini sudah di-deploy, namun untuk menjalankan sistem secara penuh, server backend Python FastAPI (uvicorn) harus dinyalakan secara manual di lingkungan lokal terlebih dahulu sebelum antarmuka dapat mengambil data API.',
+        title: 'Pangan Watcher — Dashboard Pemantauan Kerawanan Pangan',
+        desc: 'Sistem peringatan dini spasial berbasis algoritma K-Means Clustering dengan analisis multivariat komoditas pangan, dilengkapi Peta WebGIS, Alert Center, Analitik Tren, dan Python FastAPI + PostgreSQL.',
+        note: 'Catatan Teknis: Antarmuka web sudah live di Vercel (pangan-watcher-5c1y.vercel.app), namun untuk menjalankan sistem secara penuh (membaca database & analisis klaster), server backend Python FastAPI (uvicorn) harus dinyalakan secara manual di lingkungan lokal.',
         features: [
-            'Backend REST API menggunakan Python FastAPI dengan 7 tabel relasional PostgreSQL (users, provinsi, kabkota, komoditas, harga_harian, hasil_klaster, peringatan_dini).',
-            'Layanan ingestion data Excel otomatis menggunakan Pandas (ingestion_service.py).',
-            'Endpoint unggah data dan manajemen klaster peringatan dini harga komoditas.',
-            'Arsitektur terpisah antara backend FastAPI dan antarmuka frontend.'
+            'Algoritma K-Means Clustering untuk pemetaan Zona Aman, Zona Waspada, dan Zona Kritis.',
+            'Peta WebGIS interaktif, Alert Center peringatan lonjakan harga (>15%), serta Analitik Tren.',
+            'Backend REST API menggunakan Python FastAPI dengan 7 tabel relasional PostgreSQL.',
+            'Layanan ingestion & upload data Excel otomatis menggunakan Pandas (ingestion_service.py).'
         ],
-        technologies: ['Python', 'FastAPI', 'PostgreSQL', 'Pandas', 'Uvicorn', 'REST API'],
+        technologies: ['Python FastAPI', 'K-Means Clustering', 'Peta WebGIS', 'PostgreSQL', 'Pandas', 'Vercel'],
+        liveUrl: 'https://pangan-watcher-5c1y.vercel.app',
         repoUrl: 'https://github.com/Syuubtw/pangan-watcher'
     },
     'fourji-graduation': {
