@@ -173,8 +173,8 @@ function initTypewriter() {
     const phrases = [
         'Fullstack Web Developer',
         'Backend & API Engineer',
-        'Galactic Problem Solver · NASA 2026',
-        'Sistem Informasi — UTDI'
+        'Laravel & FastAPI Developer',
+        'Interactive Web & UI/UX'
     ];
 
     let phraseIndex = 0;
