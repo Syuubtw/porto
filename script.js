@@ -583,6 +583,12 @@ function closeProjectModal() {
    8. Certificate Lightbox Modals
    ========================================================================== */
 const certData = {
+    'imphnen': {
+        img: 'hackathon-imphnen-2026.png',
+        title: 'Piagam Penghargaan — Hackathon Berantas Web Ilegal di Indonesia',
+        desc: 'Diberikan kepada Faiz Rifki Syuhada (Tim Kulu-kulu) atas partisipasi aktif dalam Hackathon Berantas Web Ilegal di Indonesia pada 5–10 Desember 2026 yang diselenggarakan oleh IMPHNEN, AMD, dan Netra Runtime. Ditandatangani oleh M Alif Ramadhan (Community Manager) dan Rifky Bujana Bisri (CEO Netra Runtime).',
+        pdf: ''
+    },
     'gajihub': {
         img: 'internship-gajihub-2026.png',
         title: 'Certificate of Completion — Backend Developer Intern · PT. Gajihub Berhati Nyaman',
@@ -643,7 +649,13 @@ function openCertModal(key) {
     descEl.textContent = data.desc;
 
     dlImg.href = data.img;
-    dlPdf.href = data.pdf;
+    if (data.pdf) {
+        dlPdf.href = data.pdf;
+        dlPdf.style.display = 'inline-flex';
+    } else {
+        dlPdf.removeAttribute('href');
+        dlPdf.style.display = 'none';
+    }
 
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
