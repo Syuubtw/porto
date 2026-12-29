@@ -171,9 +171,9 @@ function initTypewriter() {
     if (!el) return;
 
     const phrases = [
-        'Front-End Web Developer',
+        'Fullstack Web Developer',
+        'Backend & API Engineer',
         'Galactic Problem Solver · NASA 2026',
-        'UI/UX Creative Designer',
         'Sistem Informasi — UTDI'
     ];
 
